@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Proof of Alekseyev's zero-diagonal Zarankiewicz conjecture},
+  pdfauthor={Haobo Ma; Wenlin Zhang},
+  pdfsubject={Rectangle-free binary matrices; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Alekseyev's zero-diagonal\\ Zarankiewicz conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Max Alekseyev's conjecture in the 29 January 2022 comment
+on OEIS A191873 (revision~36~\cite{a191873}): for every $n\geq3$, the
+maximum number of ones in a rectangle-free binary $n\times n$ matrix
+is unchanged when the diagonal is required to be zero, and is one less
+than the least number of ones that forces a rectangle. In fact, every
+rectangle-free binary matrix of order $n\geq3$ with at least $2n$ ones can
+be given a zero diagonal by permuting its columns, and the threshold
+$2n$ is sharp. The argument extends to $m\times n$ matrices with
+$3\leq m\leq n$. All diagonal patterns occur in Knuth's order-eight
+example, but a single diagonal one is impossible at maximum weight
+in order three.
+\end{abstract}
+
+\section{Zero transversals}
+The weight of a binary matrix is its number of ones. A rectangle is a
+choice of two distinct rows and two distinct columns whose four
+intersections are ones. A zero transversal is a selection of a zero
+in every row and every column, with no row or column used twice.
+It becomes the main diagonal under a suitable column permutation.
+
+\begin{proposition}\label{prop:transversal}
+A rectangle-free binary square matrix of positive order has a zero
+transversal if and only if it has no all-one row or column. For every
+order $n\geq3$, the least integer $t$ for which every rectangle-free
+binary matrix of order $n$ and weight at least $t$ has a zero
+transversal is $2n$.
+\end{proposition}
+
+\begin{proof}
+An all-one row or column precludes a zero transversal. Conversely,
+assume that every row and column contains a zero. For a nonempty set
+$S$ of rows, let $N(S)$ be the columns containing a zero in at least one
+of those rows. If $|S|=1$, then $N(S)$ is nonempty. If $2\leq|S|<n$,
+then at most one column lies outside $N(S)$: two such columns would
+make a rectangle with any two rows in $S$. Thus $|N(S)|\geq n-1\geq|S|$.
+If $S$ is the whole row set, every column belongs to $N(S)$.
+Hall's theorem~\cite{hall} now gives a zero transversal.
+
+If a row is all ones, every other row has at most one one, or it would
+form a rectangle with that row. The weight is then at most $2n-1$.
+Transposition gives the same bound for an all-one column. This proves
+the guarantee at $2n$. The matrix with ones in the first row and
+first column only has weight $2n-1$ and is rectangle-free, but has no
+zero transversal. This proves sharpness.
+\end{proof}
+
+\section{The three extremal quantities}
+For a positive integer $n$, let $d(n)$ be the largest rectangle-free
+weight with zero diagonal (A191873) and let $z(n)$ be the largest
+rectangle-free weight without a diagonal restriction
+(A072567~\cite{a072567}). Let $k(n)$ be the least attainable weight at
+which every binary matrix of order $n$ contains a rectangle
+(A001197~\cite{a001197}). For $n\geq2$ this threshold exists since the
+all-one matrix contains a rectangle. The unrestricted identity
+$z(n)=k(n)-1$ predates the conjecture; see Dam\'asdi, H\'eger and
+Sz\H{o}nyi~\cite[Definition~1.2 and following paragraph]{dhs} and
+Pratt's 9 August 2019 formula in A072567~\cite{a072567}.
+
+\begin{theorem}\label{thm:main}
+For every $n\geq3$, $d(n)=z(n)=k(n)-1$. Moreover, every rectangle-free
+matrix attaining $z(n)$ can be given a zero diagonal by permuting its
+columns.
+\end{theorem}
+
+\begin{proof}
+Index rows and columns by residues modulo $n$. Put ones in columns
+$i$ and $i+1$ of row $i$ and zeros elsewhere. For $n\geq3$, the
+two-element column sets in distinct rows are distinct, so they share
+at most one column. This rectangle-free matrix has weight $2n$.
+Consequently every rectangle-free matrix of weight $z(n)$ satisfies
+Proposition~\ref{prop:transversal}. Permuting its columns preserves its
+weight and rectangle-freeness. This gives $d(n)\geq z(n)$, and the
+reverse inequality follows by inclusion.
+
+Every attainable weight greater than $z(n)$ forces a rectangle.
+Conversely, for each weight from $0$ to $z(n)$, deleting the requisite
+number of ones from an extremizer gives a rectangle-free matrix of
+that weight. Hence $k(n)=z(n)+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:planes}
+If there is a projective plane of order $q\geq2$ and $n=q^2+q+1$,
+then $d(n)=(q+1)n$ and $k(n)=(q+1)n+1$.
+\end{corollary}
+
+\begin{proof}
+Its incidence matrix attains Reiman's unrestricted upper bound
+$n(1+\sqrt{4n-3})/2=(q+1)n$ (Theorem~3.1 in \cite{dhs}).
+Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+For $n=2$, the off-diagonal positions give $d(2)=2$, but any three
+ones are rectangle-free, so $z(2)=3$ and $k(2)=4$. For $n=1$,
+$d(1)=0$, $z(1)=1$, and no attainable weight forces a rectangle.
+The argument allows independent row and column permutations. It does
+not impose symmetry, as in the symmetric zero-diagonal problem in
+OEIS A191965~\cite{a191965}. Alekseyev's 3 April 2022 conjecture
+in A072567~\cite{a072567} is about symmetry with diagonal entries
+unrestricted and is also outside this argument.
+\end{remark}
+
+\section{Rectangular matrices}
+For $m\leq n$, a zero transversal of an $m\times n$ matrix is a
+selection of one zero per row in distinct columns. A column
+permutation puts these zeros in positions $(i,i)$ for $1\leq i\leq m$.
+
+\begin{corollary}\label{cor:rect}
+Let $3\leq m\leq n$. Every rectangle-free binary $m\times n$ matrix
+of weight at least $m+n$ has a zero transversal, and the bound is
+sharp. In particular, the unrestricted maximum weight equals the
+maximum with $M_{ii}=0$ for $1\leq i\leq m$, and every unrestricted
+extremizer can be given that diagonal by a column permutation.
+For $m=2<n$ the two maxima also agree, at $n+1$, but not every
+extremizer has a zero transversal.
+\end{corollary}
+
+\begin{proof}
+The square case follows from Proposition~\ref{prop:transversal} and
+Theorem~\ref{thm:main}. When $m<n$, a zero transversal exists exactly
+when no row is all ones. Indeed, a singleton row set then has a zero
+neighbor, and any set of two or more rows has at least $n-1\geq m$
+zero neighbors by the rectangle argument. Hall's theorem applies,
+and an all-one row prevents a zero transversal. A full row bounds
+the weight by $n+m-1$, as each other row has at most one one.
+The matrix supported on the first row and first column attains
+that weight and has no zero transversal. For $m\geq3$, use the
+order-$m$ cyclic matrix on the first $m$ columns and put one one
+in each extra column. This gives $2m+(n-m)=m+n$ ones without a
+rectangle. Thus every extremizer has a zero transversal.
+
+For two rows, the two supports intersect in at most one column,
+so the weight is at most $n+1$. Give the rows one common column
+and partition the remaining $n-1$ columns into two nonempty
+sets, one for each row. This attains $n+1$ without a full row.
+The first-row and first-column example also attains $n+1$ but
+has a full row.
+\end{proof}
+
+\section{Knuth's order-eight example}
+In his 13 August 2014 comment on A191873~\cite{a191873}, Don Knuth
+gives the following matrix, obtained from Guy's example by two
+column swaps. Write the rows as binary strings:
+\[
+\begin{array}{cccc}
+01110000 & 10010100 & 00010011 & 01000101\\
+10100010 & 11001000 & 00101001 & 00001110 .
+\end{array}
+\]
+Read the strings from left to right, top row first. Each row contains
+three ones and no pair of columns occurs together in two rows, so the
+matrix is rectangle-free and has weight $24$. For a direct upper
+bound, suppose a rectangle-free order-eight matrix has weight greater
+than $24$. It has a row of weight $r\geq4$. The other seven rows
+contribute at most seven ones in that row's $r$ columns. Outside those
+columns, if another row has $q$ ones, then $q\leq1+\binom{q}{2}$,
+where the binomial counts unordered pairs. These pairs are distinct
+across the seven rows, giving a total weight at most
+$r+14+\binom{8-r}{2}$. For $r=4,5,6,7,8$ this is at most $24$, a
+contradiction. Thus $d(8)=z(8)=24$.
+
+Knuth also notes that every diagonal pattern is possible at order
+eight. The table lists a column permutation for each possible count
+of diagonal ones: digit $j$ at position $i$ selects old column $j$
+as new column $i$. A simultaneous permutation of rows and columns
+then puts the diagonal ones in any specified positions of that count.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\multicolumn{3}{c}{Diagonal weight and column permutation}\\
+\midrule
+$0$: \texttt{12345678} & $1$: \texttt{12345867} & $2$: \texttt{12345687}\\
+$3$: \texttt{12346587} & $4$: \texttt{12347586} & $5$: \texttt{12437586}\\
+$6$: \texttt{12463587} & $7$: \texttt{14723586} & $8$: \texttt{21463587}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The order-eight fact does not extend to every order. At order three,
+an extremizer has six ones. None of its rows or columns is full,
+by Proposition~\ref{prop:transversal}, so each contains exactly two
+ones. Its zeros therefore form a permutation matrix. The number
+of diagonal ones is the number of nonfixed points of that permutation,
+which cannot be one. Knuth asserts all-pattern attainment at order
+eight; the order-three obstruction concerns a generalization.
+
+\clearpage
+\paragraph{Proof coverage.}
+The Lean declaration \texttt{AlekseyevA191873ZeroDiagonal.\allowbreak result}
+in the \href{https://github.com/the-omega-institute/trureturing/blob/5a743692cbc6eee91a28a4b9bbc588b1b69e257e/D5/S3/Combinatorics/Graph/Incidence/AlekseyevA191873ZeroDiagonal.lean}{pinned Lean file}
+proves the equality in Theorem~\ref{thm:main}, including existence
+of the constrained maximum and the attainable forcing threshold.
+In the same file, \texttt{zero\_transversal} proves that a
+rectangle-free matrix with at least one zero in every row and column
+has a zero transversal. The converse, sharpness, assertion about
+every extremizer, rectangular corollary, and the order-three and
+order-eight bounds are given here by written proofs. The order-eight
+diagonal-pattern table consists of finite witnesses.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{a191873} R. H. Hardin and N. J. A. Sloane, OEIS A191873,
+\url{https://oeis.org/A191873}, revision 36, 30 May 2026;
+Comments by D. E. Knuth (13 August 2014) and M. Alekseyev (29 January 2022).
+\bibitem{hall} P. Hall, \emph{On representatives of subsets},
+J. London Math. Soc. \textbf{10} (1935), 26--30.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{doi:10.1112/jlms/s1-10.37.26}.
+\bibitem{a072567} X. Le, OEIS A072567, \url{https://oeis.org/A072567},
+revision 75, 14 October 2026, Name and Comments.
+\bibitem{a001197} N. J. A. Sloane, OEIS A001197, \url{https://oeis.org/A001197},
+revision 63, 14 October 2026, Comments.
+\bibitem{dhs} G. Dam\'asdi, T. H\'eger and T. Sz\H{o}nyi,
+\emph{The Zarankiewicz problem, cages, and geometries}, Annales Univ.
+Sci. Budapest., Sect. Math. \textbf{56} (2013), 3--37.
+\href{https://heger.web.elte.hu/publ/Damasdi-Heger-Szonyi-Zarankiewicz-cages-geometries.pdf}{Author-hosted text}.
+\bibitem{a191965} R. H. Hardin and N. J. A. Sloane, OEIS A191965,
+\url{https://oeis.org/A191965}, revision 21, 4 August 2025, Name.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:alekseyev-a191873:2:s1",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "5a743692cbc6eee91a28a4b9bbc588b1b69e257e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5a743692cbc6eee91a28a4b9bbc588b1b69e257e/D5/S3/Combinatorics/Graph/Incidence/AlekseyevA191873ZeroDiagonal.lean"
+      },
+      "lineage": "collected:alekseyev-a191873:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alekseyev-a191873",
+      "scope": "in_scope",
+      "statement": "A rectangle-free binary square matrix of positive order has a zero\ntransversal if and only if it has no all-one row or column. For every\norder $n\\geq3$, the least integer $t$ for which every rectangle-free\nbinary matrix of order $n$ and weight at least $t$ has a zero\ntransversal is $2n$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Alekseyev's zero-diagonal Zarankiewicz conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "alekseyev-a191873"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:alekseyev-a191873:2:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "5a743692cbc6eee91a28a4b9bbc588b1b69e257e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5a743692cbc6eee91a28a4b9bbc588b1b69e257e/D5/S3/Combinatorics/Graph/Incidence/AlekseyevA191873ZeroDiagonal.lean"
+      },
+      "lineage": "collected:alekseyev-a191873:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alekseyev-a191873",
+      "scope": "in_scope",
+      "statement": "For every $n\\geq3$, $d(n)=z(n)=k(n)-1$. Moreover, every rectangle-free\nmatrix attaining $z(n)$ can be given a zero diagonal by permuting its\ncolumns.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Alekseyev's zero-diagonal Zarankiewicz conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "alekseyev-a191873"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:alekseyev-a191873:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "5a743692cbc6eee91a28a4b9bbc588b1b69e257e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5a743692cbc6eee91a28a4b9bbc588b1b69e257e/D5/S3/Combinatorics/Graph/Incidence/AlekseyevA191873ZeroDiagonal.lean"
+      },
+      "lineage": "collected:alekseyev-a191873:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alekseyev-a191873",
+      "scope": "in_scope",
+      "statement": "If there is a projective plane of order $q\\geq2$ and $n=q^2+q+1$,\nthen $d(n)=(q+1)n$ and $k(n)=(q+1)n+1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Alekseyev's zero-diagonal Zarankiewicz conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "alekseyev-a191873"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:alekseyev-a191873:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "5a743692cbc6eee91a28a4b9bbc588b1b69e257e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5a743692cbc6eee91a28a4b9bbc588b1b69e257e/D5/S3/Combinatorics/Graph/Incidence/AlekseyevA191873ZeroDiagonal.lean"
+      },
+      "lineage": "collected:alekseyev-a191873:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alekseyev-a191873",
+      "scope": "in_scope",
+      "statement": "Let $3\\leq m\\leq n$. Every rectangle-free binary $m\\times n$ matrix\nof weight at least $m+n$ has a zero transversal, and the bound is\nsharp. In particular, the unrestricted maximum weight equals the\nmaximum with $M_{ii}=0$ for $1\\leq i\\leq m$, and every unrestricted\nextremizer can be given that diagonal by a column permutation.\nFor $m=2<n$ the two maxima also agree, at $n+1$, but not every\nextremizer has a zero transversal.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Alekseyev's zero-diagonal Zarankiewicz conjecture",
+      "toolchain": null,
+      "version": 2,
+      "work": "alekseyev-a191873"
+    }
+  ]
+}
