@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "alekseyev-a191873",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/alekseyev-a191873",
-  "site_url": "https://papers.trureturing.org/alekseyev-a191873/",
   "doi": "10.5281/zenodo.24644816",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/alekseyev-a191873",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/alekseyev-a191873/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "alekseyev-a191873"
 }
